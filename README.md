@@ -1,6 +1,6 @@
 ## Hi , I'm Reda 🌟
 
-🧠 Web Devlopper student at Youcode<br>
+🧠 Web Devlopper student at Home<br>
 👨‍💻 python student at Youtube<br>
 🔹 I create landing pages websites<br>
 ➰ Contact me on [Instagram](https://www.instagram.com/reda_errc)
