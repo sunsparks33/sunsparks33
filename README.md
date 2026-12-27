@@ -41,14 +41,28 @@
 
 ## Selected Work
 
-| Project | Summary | Stack |
-| :--- | :--- | :--- |
-| [**travelo-tech**](https://github.com/sunsparks33/travelo-tech) | Tre'valo Digital Studio — multilingual agency landing page with App Router & i18n | `Next.js` `TypeScript` `Tailwind` `next-intl` |
-| [**Major-A-6**](https://github.com/sunsparks33/Major-A-6) | Group Casablanca Running — community running club web application | `TypeScript` |
-| [**bissap-games**](https://github.com/sunsparks33/bissap-games) | Full-stack Next.js web application backed by Prisma | `Next.js` `TypeScript` `Prisma` |
-| [**Multiple-Window-3D-Scene**](https://github.com/sunsparks33/Multiple-Window-3D-Scene) | Real-time 3D scene synchronized across multiple browser windows | `Three.js` `JavaScript` `WebGL` |
-| [**web-coders**](https://github.com/sunsparks33/web-coders) | Modern web application built with Vite and shadcn/ui component primitives | `React` `Vite` `TypeScript` `shadcn/ui` |
-| [**discord-bot**](https://github.com/sunsparks33/discord-bot) | Custom Node.js automation and community bot for gaming servers | `Node.js` `JavaScript` |
+<div align="center">
+  <a href="https://github.com/sunsparks33/travelo-tech">
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-travelo-tech.svg" width="49%" alt="travelo-tech" />
+  </a>
+  <a href="https://github.com/sunsparks33/Major-A-6">
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-Major-A-6.svg" width="49%" alt="Major-A-6" />
+  </a>
+  <br/>
+  <a href="https://github.com/sunsparks33/bissap-games">
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-bissap-games.svg" width="49%" alt="bissap-games" />
+  </a>
+  <a href="https://github.com/sunsparks33/Multiple-Window-3D-Scene">
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-Multiple-Window-3D-Scene.svg" width="49%" alt="Multiple-Window-3D-Scene" />
+  </a>
+  <br/>
+  <a href="https://github.com/sunsparks33/Animated-Portfolio">
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-Animated-Portfolio.svg" width="49%" alt="Animated-Portfolio" />
+  </a>
+  <a href="https://github.com/sunsparks33/discord-bot">
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-discord-bot.svg" width="49%" alt="discord-bot" />
+  </a>
+</div>
 
 <br/>
 <img src="./assets/divider.svg" width="100%" alt="" />

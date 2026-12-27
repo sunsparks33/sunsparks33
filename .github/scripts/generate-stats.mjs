@@ -8,6 +8,15 @@ if (!TOKEN) {
   throw new Error("GITHUB_TOKEN is required");
 }
 
+const FEATURED_REPOS = [
+  "travelo-tech",
+  "Major-A-6",
+  "bissap-games",
+  "Multiple-Window-3D-Scene",
+  "Animated-Portfolio",
+  "discord-bot",
+];
+
 const query = `
 query($login: String!) {
   user(login: $login) {
@@ -15,7 +24,14 @@ query($login: String!) {
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
       totalCount
       nodes {
+        name
+        description
         stargazerCount
+        forkCount
+        primaryLanguage {
+          name
+          color
+        }
         languages(first: 6, orderBy: { field: SIZE, direction: DESC }) {
           edges {
             size
@@ -68,7 +84,6 @@ const user = json.data.user;
 const repos = user.repositories.nodes;
 const totalRepos = user.repositories.totalCount;
 const totalStars = repos.reduce((sum, r) => sum + r.stargazerCount, 0);
-const followers = user.followers.totalCount;
 
 const cal = user.contributionsCollection.contributionCalendar;
 const totalContributions = cal.totalContributions;
@@ -92,7 +107,6 @@ for (let i = days.length - 1; i >= 0; i--) {
   if (days[i].contributionCount > 0) {
     currentStreak++;
   } else if (i === days.length - 1) {
-    // Allow today to have 0 commits without breaking yesterday's streak
     continue;
   } else {
     break;
@@ -143,7 +157,7 @@ const legendItems = sortedLangs
   })
   .join("\n");
 
-const svg = `<svg fill="none" viewBox="0 0 1200 220" width="1200" height="220" xmlns="http://www.w3.org/2000/svg">
+const statsSvg = `<svg fill="none" viewBox="0 0 1200 220" width="1200" height="220" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="cardBorder" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#1e293b"/>
@@ -168,7 +182,6 @@ const svg = `<svg fill="none" viewBox="0 0 1200 220" width="1200" height="220" x
     <text x="28" y="38" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700">GitHub Engineering Metrics</text>
     <line x1="28" y1="52" x2="556" y2="52" stroke="#1e293b" stroke-width="1"/>
 
-    <!-- Row 1 -->
     <text x="28" y="88" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="13">Contributions (Last Year)</text>
     <text x="28" y="114" fill="#f8fafc" font-family="'Cascadia Code', monospace" font-size="24" font-weight="700">${totalContributions}</text>
 
@@ -178,7 +191,6 @@ const svg = `<svg fill="none" viewBox="0 0 1200 220" width="1200" height="220" x
     <text x="395" y="88" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="13">Longest Streak</text>
     <text x="395" y="114" fill="#818cf8" font-family="'Cascadia Code', monospace" font-size="24" font-weight="700">${longestStreak}d</text>
 
-    <!-- Row 2 -->
     <text x="28" y="156" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="13">Public Repos</text>
     <text x="28" y="182" fill="#e2e8f0" font-family="'Cascadia Code', monospace" font-size="20" font-weight="600">${totalRepos}</text>
 
@@ -195,13 +207,11 @@ const svg = `<svg fill="none" viewBox="0 0 1200 220" width="1200" height="220" x
     <text x="28" y="38" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700">Most Used Languages</text>
     <line x1="28" y1="52" x2="556" y2="52" stroke="#1e293b" stroke-width="1"/>
 
-    <!-- Stacked Progress Bar -->
     <g transform="translate(28, 74)" clip-path="url(#barClip)">
       <rect x="0" y="0" width="500" height="10" fill="#1e293b"/>
       ${barSegments}
     </g>
 
-    <!-- Legend -->
     <g transform="translate(28, 108)">
       ${legendItems}
     </g>
@@ -210,5 +220,91 @@ const svg = `<svg fill="none" viewBox="0 0 1200 220" width="1200" height="220" x
 `;
 
 fs.mkdirSync("dist", { recursive: true });
-fs.writeFileSync(path.join("dist", "github-stats.svg"), svg, "utf8");
-console.log("Generated dist/github-stats.svg successfully.");
+fs.writeFileSync(path.join("dist", "github-stats.svg"), statsSvg, "utf8");
+
+function escapeXml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function wrapText(text, maxChars = 48) {
+  const words = (text || "Open-source project").split(/\s+/);
+  const lines = [];
+  let line = "";
+  for (const w of words) {
+    if ((line + " " + w).trim().length > maxChars) {
+      if (line) lines.push(line);
+      line = w;
+    } else {
+      line = (line + " " + w).trim();
+    }
+    if (lines.length === 2) break;
+  }
+  if (line && lines.length < 2) lines.push(line);
+  if (lines.length === 2 && words.join(" ").length > lines.join(" ").length) {
+    lines[1] = lines[1].slice(0, Math.max(0, maxChars - 3)) + "...";
+  }
+  return lines;
+}
+
+const repoMap = new Map(repos.map((r) => [r.name, r]));
+
+for (const repoName of FEATURED_REPOS) {
+  const r = repoMap.get(repoName);
+  if (!r) continue;
+  const langName = r.primaryLanguage?.name || "TypeScript";
+  const langColor = r.primaryLanguage?.color || "#38bdf8";
+  const descLines = wrapText(r.description, 46);
+
+  const cardSvg = `<svg fill="none" viewBox="0 0 460 148" width="460" height="148" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="topGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+    .accent { animation: shimmer 4s ease-in-out infinite; }
+  </style>
+
+  <rect x="1" y="1" width="458" height="146" rx="12" fill="#0b1120" stroke="url(#rb)" stroke-width="1.2"/>
+  <rect class="accent" x="22" y="1" width="90" height="2.5" rx="1.25" fill="url(#topGlow)"/>
+
+  <!-- Repo Icon + Name -->
+  <g transform="translate(22, 24)">
+    <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" fill="#38bdf8"/>
+    <text x="24" y="13" fill="#f8fafc" font-family="'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">${escapeXml(r.name)}</text>
+  </g>
+
+  <!-- Public Pill -->
+  <rect x="382" y="21" width="56" height="20" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="410" y="35" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500">Public</text>
+
+  <!-- Description -->
+  <text x="22" y="68" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="13">${escapeXml(descLines[0] || "")}</text>
+  <text x="22" y="88" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="13">${escapeXml(descLines[1] || "")}</text>
+
+  <!-- Footer: Language + Stars + Forks -->
+  <circle cx="28" cy="122" r="5" fill="${langColor}"/>
+  <text x="40" y="126" fill="#cbd5e1" font-family="'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="500">${escapeXml(langName)}</text>
+
+  <text x="350" y="126" fill="#94a3b8" font-family="'Cascadia Code', monospace" font-size="12">★ ${r.stargazerCount}</text>
+  <text x="402" y="126" fill="#94a3b8" font-family="'Cascadia Code', monospace" font-size="12">⑂ ${r.forkCount}</text>
+</svg>
+`;
+  fs.writeFileSync(path.join("dist", `repo-${repoName}.svg`), cardSvg, "utf8");
+}
+
+console.log("Generated github-stats.svg and featured repo cards successfully.");
