@@ -308,3 +308,145 @@ for (const repoName of FEATURED_REPOS) {
 }
 
 console.log("Generated github-stats.svg and featured repo cards successfully.");
+
+// --- WakaTime Coding Activity SVG ---
+const WAKATIME_API_KEY = process.env.WAKATIME_API_KEY;
+if (WAKATIME_API_KEY) {
+  try {
+    const auth = Buffer.from(WAKATIME_API_KEY).toString("base64");
+    const wRes = await fetch("https://wakatime.com/api/v1/users/current/stats/last_7_days", {
+      headers: { Authorization: `Basic ${auth}` },
+    });
+    if (wRes.ok) {
+      const wJson = await wRes.json();
+      const d = wJson.data || {};
+      const totalTime = d.human_readable_total || "0 secs";
+      const dailyAvg = d.human_readable_daily_average || "0 secs";
+      const langs = (d.languages || []).slice(0, 5);
+      const topEditor = (d.editors && d.editors[0]?.name) || "VS Code";
+
+      const rows = langs.length
+        ? langs
+            .map((l, i) => {
+              const y = 96 + i * 24;
+              const barW = Math.max(8, Math.round((l.percent / 100) * 340));
+              return `
+    <text x="28" y="${y}" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13">${escapeXml(l.name)}</text>
+    <rect x="165" y="${y - 10}" width="340" height="8" rx="4" fill="#1e293b"/>
+    <rect x="165" y="${y - 10}" width="${barW}" height="8" rx="4" fill="#38bdf8"/>
+    <text x="520" y="${y}" fill="#94a3b8" font-family="'Cascadia Code', monospace" font-size="12">${l.percent.toFixed(1)}%</text>`;
+            })
+            .join("\n")
+        : `<text x="28" y="128" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="13">No coding activity recorded in the last 7 days yet.</text>`;
+
+      const wakaSvg = `<svg fill="none" viewBox="0 0 1200 230" width="1200" height="230" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="228" rx="14" fill="#0b1120" stroke="url(#wBorder)" stroke-width="1.2"/>
+  <text x="28" y="38" fill="#34d399" font-family="'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700">WakaTime Coding Activity (Last 7 Days)</text>
+  <text x="1172" y="38" text-anchor="end" fill="#64748b" font-family="'Cascadia Code', monospace" font-size="12">Editor: ${escapeXml(topEditor)}</text>
+  <line x1="28" y1="54" x2="1172" y2="54" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Left Summary -->
+  <text x="28" y="96" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="13">Total Coding Time</text>
+  <text x="28" y="126" fill="#f8fafc" font-family="'Cascadia Code', monospace" font-size="24" font-weight="700">${escapeXml(totalTime)}</text>
+
+  <text x="28" y="168" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="13">Daily Average</text>
+  <text x="28" y="196" fill="#38bdf8" font-family="'Cascadia Code', monospace" font-size="20" font-weight="600">${escapeXml(dailyAvg)}</text>
+
+  <!-- Right Language Breakdown -->
+  <g transform="translate(560, 0)">
+    ${rows}
+  </g>
+</svg>
+`;
+      fs.writeFileSync(path.join("dist", "wakatime-stats.svg"), wakaSvg, "utf8");
+      console.log("Generated dist/wakatime-stats.svg successfully.");
+    } else {
+      console.warn(`WakaTime API returned ${wRes.status}`);
+    }
+  } catch (err) {
+    console.warn("WakaTime generation failed:", err.message);
+  }
+}
+
+// --- Spotify Now Playing SVG (runs once SPOTIFY_REFRESH_TOKEN is configured) ---
+const SPOTIFY_CLIENT_ID = process.env.SPOTIFY_CLIENT_ID;
+const SPOTIFY_CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET;
+const SPOTIFY_REFRESH_TOKEN = process.env.SPOTIFY_REFRESH_TOKEN;
+
+if (SPOTIFY_CLIENT_ID && SPOTIFY_CLIENT_SECRET && SPOTIFY_REFRESH_TOKEN) {
+  try {
+    const basic = Buffer.from(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`).toString("base64");
+    const tokenRes = await fetch("https://accounts.spotify.com/api/token", {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${basic}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        grant_type: "refresh_token",
+        refresh_token: SPOTIFY_REFRESH_TOKEN,
+      }),
+    });
+    if (tokenRes.ok) {
+      const { access_token } = await tokenRes.json();
+      let track = null;
+      let isPlaying = false;
+
+      const npRes = await fetch("https://api.spotify.com/v1/me/player/currently-playing", {
+        headers: { Authorization: `Bearer ${access_token}` },
+      });
+      if (npRes.status === 200) {
+        const np = await npRes.json();
+        if (np && np.item) {
+          track = np.item;
+          isPlaying = Boolean(np.is_playing);
+        }
+      }
+      if (!track) {
+        const rpRes = await fetch("https://api.spotify.com/v1/me/player/recently-played?limit=1", {
+          headers: { Authorization: `Bearer ${access_token}` },
+        });
+        if (rpRes.ok) {
+          const rp = await rpRes.json();
+          if (rp.items && rp.items[0]?.track) track = rp.items[0].track;
+        }
+      }
+
+      const title = track ? track.name : "Not Playing";
+      const artist = track ? track.artists.map((a) => a.name).join(", ") : "Spotify";
+      const statusLabel = isPlaying ? "NOW PLAYING ON SPOTIFY" : "RECENTLY PLAYED ON SPOTIFY";
+
+      const spotifySvg = `<svg fill="none" viewBox="0 0 1200 110" width="1200" height="110" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes eq1 { 0%,100%{height:8px;y:52px} 50%{height:26px;y:34px} }
+    @keyframes eq2 { 0%,100%{height:22px;y:38px} 50%{height:10px;y:50px} }
+    @keyframes eq3 { 0%,100%{height:14px;y:46px} 50%{height:28px;y:32px} }
+    .b1{animation:eq1 0.9s ease-in-out infinite}
+    .b2{animation:eq2 0.7s ease-in-out infinite}
+    .b3{animation:eq3 1.1s ease-in-out infinite}
+  </style>
+  <rect x="1" y="1" width="1198" height="108" rx="14" fill="#0b1120" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="46" cy="55" r="22" fill="#1DB954" fill-opacity="0.15"/>
+  <rect class="b1" x="35" y="44" width="4" height="16" rx="2" fill="#1DB954"/>
+  <rect class="b2" x="44" y="38" width="4" height="22" rx="2" fill="#1DB954"/>
+  <rect class="b3" x="53" y="42" width="4" height="18" rx="2" fill="#1DB954"/>
+
+  <text x="88" y="36" fill="#1DB954" font-family="'Cascadia Code', monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">${statusLabel}</text>
+  <text x="88" y="64" fill="#f8fafc" font-family="'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700">${escapeXml(title)}</text>
+  <text x="88" y="88" fill="#94a3b8" font-family="'Segoe UI', Roboto, sans-serif" font-size="14">${escapeXml(artist)}</text>
+</svg>
+`;
+      fs.writeFileSync(path.join("dist", "spotify-now-playing.svg"), spotifySvg, "utf8");
+      console.log("Generated dist/spotify-now-playing.svg successfully.");
+    }
+  } catch (err) {
+    console.warn("Spotify generation failed:", err.message);
+  }
+}
