@@ -1,0 +1,132 @@
+<svg fill="none" viewBox="0 0 1200 260" width="1200" height="260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tsBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="col1Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="col2Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="col3Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes pulsePill {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .bar1 { animation: pulsePill 3.2s ease-in-out infinite; }
+    .bar2 { animation: pulsePill 3.2s ease-in-out 0.6s infinite; }
+    .bar3 { animation: pulsePill 3.2s ease-in-out 1.2s infinite; }
+  </style>
+
+  <!-- Column 1: Frontend -->
+  <g transform="translate(0, 0)">
+    <rect x="1" y="1" width="382" height="258" rx="14" fill="#0b1120" stroke="url(#tsBorder)" stroke-width="1.2"/>
+    <rect class="bar1" x="24" y="1" width="110" height="3" rx="1.5" fill="url(#col1Grad)"/>
+    <text x="24" y="38" fill="#38bdf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Frontend &amp; UI</text>
+    <line x1="24" y1="52" x2="358" y2="52" stroke="#1e293b" stroke-width="1"/>
+
+    <rect x="24" y="72" width="156" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="40" cy="89" r="4" fill="#3178C6"/>
+    <text x="52" y="94" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">TypeScript</text>
+
+    <rect x="194" y="72" width="164" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="210" cy="89" r="4" fill="#F7DF1E"/>
+    <text x="222" y="94" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">JavaScript</text>
+
+    <rect x="24" y="118" width="156" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="40" cy="135" r="4" fill="#61DAFB"/>
+    <text x="52" y="140" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">React</text>
+
+    <rect x="194" y="118" width="164" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="210" cy="135" r="4" fill="#f8fafc"/>
+    <text x="222" y="140" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">Next.js</text>
+
+    <rect x="24" y="164" width="156" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="40" cy="181" r="4" fill="#38BDF8"/>
+    <text x="52" y="186" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">Tailwind CSS</text>
+
+    <rect x="194" y="164" width="164" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="210" cy="181" r="4" fill="#818cf8"/>
+    <text x="222" y="186" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">Three.js / WebGL</text>
+
+    <text x="24" y="232" fill="#64748b" font-family="'Cascadia Code', monospace" font-size="11.5">shadcn/ui · Vite · next-intl · HTML5/CSS3</text>
+  </g>
+
+  <!-- Column 2: Backend & Data -->
+  <g transform="translate(409, 0)">
+    <rect x="1" y="1" width="382" height="258" rx="14" fill="#0b1120" stroke="url(#tsBorder)" stroke-width="1.2"/>
+    <rect class="bar2" x="24" y="1" width="110" height="3" rx="1.5" fill="url(#col2Grad)"/>
+    <text x="24" y="38" fill="#34d399" font-family="'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Backend &amp; Data</text>
+    <line x1="24" y1="52" x2="358" y2="52" stroke="#1e293b" stroke-width="1"/>
+
+    <rect x="24" y="72" width="156" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="40" cy="89" r="4" fill="#6DA55F"/>
+    <text x="52" y="94" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">Node.js</text>
+
+    <rect x="194" y="72" width="164" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="210" cy="89" r="4" fill="#777BB4"/>
+    <text x="222" y="94" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">PHP</text>
+
+    <rect x="24" y="118" width="156" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="40" cy="135" r="4" fill="#3ECF8E"/>
+    <text x="52" y="140" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">Supabase</text>
+
+    <rect x="194" y="118" width="164" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="210" cy="135" r="4" fill="#f8fafc"/>
+    <text x="222" y="140" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">Prisma ORM</text>
+
+    <rect x="24" y="164" width="156" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="40" cy="181" r="4" fill="#4EA94B"/>
+    <text x="52" y="186" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">MongoDB</text>
+
+    <rect x="194" y="164" width="164" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="210" cy="181" r="4" fill="#4479A1"/>
+    <text x="222" y="186" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">MySQL</text>
+
+    <text x="24" y="232" fill="#64748b" font-family="'Cascadia Code', monospace" font-size="11.5">REST APIs · PostgreSQL · Auth · Discord.js</text>
+  </g>
+
+  <!-- Column 3: Cloud & Tooling -->
+  <g transform="translate(818, 0)">
+    <rect x="1" y="1" width="381" height="258" rx="14" fill="#0b1120" stroke="url(#tsBorder)" stroke-width="1.2"/>
+    <rect class="bar3" x="24" y="1" width="110" height="3" rx="1.5" fill="url(#col3Grad)"/>
+    <text x="24" y="38" fill="#818cf8" font-family="'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">Cloud &amp; Workflow</text>
+    <line x1="24" y1="52" x2="357" y2="52" stroke="#1e293b" stroke-width="1"/>
+
+    <rect x="24" y="72" width="156" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="40" cy="89" r="4" fill="#f8fafc"/>
+    <text x="52" y="94" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">Vercel</text>
+
+    <rect x="194" y="72" width="163" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="210" cy="89" r="4" fill="#00C7B7"/>
+    <text x="222" y="94" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">Netlify</text>
+
+    <rect x="24" y="118" width="156" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="40" cy="135" r="4" fill="#2088FF"/>
+    <text x="52" y="140" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">GitHub Actions</text>
+
+    <rect x="194" y="118" width="163" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="210" cy="135" r="4" fill="#F05032"/>
+    <text x="222" y="140" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">Git &amp; CI/CD</text>
+
+    <rect x="24" y="164" width="156" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="40" cy="181" r="4" fill="#3776AB"/>
+    <text x="52" y="186" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">Python</text>
+
+    <rect x="194" y="164" width="163" height="34" rx="8" fill="#0f172a" stroke="#1e293b"/>
+    <circle cx="210" cy="181" r="4" fill="#38bdf8"/>
+    <text x="222" y="186" fill="#e2e8f0" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500">ESLint / Prettier</text>
+
+    <text x="24" y="232" fill="#64748b" font-family="'Cascadia Code', monospace" font-size="11.5">Bun · npm · Responsive Design · SEO</text>
+  </g>
+</svg>

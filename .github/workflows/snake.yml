@@ -32,7 +32,19 @@ jobs:
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      - name: Generate Custom GitHub Stats & Languages SVG
+      - name: Generate 3D Isometric Contributions
+        uses: yoshi389111/github-profile-3d-contrib@0.7.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Copy 3D Contributions to dist
+        run: |
+          mkdir -p dist
+          cp profile-3d-contrib/profile-night-rainbow.svg dist/profile-3d-dark.svg
+          cp profile-3d-contrib/profile-green-animate.svg dist/profile-3d-light.svg
+
+      - name: Generate Custom GitHub Stats & Repo Cards
         run: node .github/scripts/generate-stats.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
