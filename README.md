@@ -91,10 +91,7 @@
 <br/>
 
 <div align="center">
-  <img src="https://github-readme-stats.shion.dev/api?username=sunsparks33&theme=tokyonight&hide_border=true&bg_color=0b1120&title_color=38bdf8&icon_color=818cf8&text_color=cbd5e1&include_all_commits=true&count_private=true" alt="GitHub Stats" height="165" />
-  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=sunsparks33&theme=tokyonight&hide_border=true&bg_color=0b1120&title_color=38bdf8&text_color=cbd5e1&include_all_commits=true&count_private=true&layout=compact" alt="Top Languages" height="165" />
-  <br/>
-  <img src="https://streak-stats.demolab.com/?user=sunsparks33&theme=tokyonight&hide_border=true&background=0b1120&ring=38bdf8&fire=34d399&currStreakLabel=38bdf8" alt="GitHub Streak" />
+  <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/github-stats.svg" width="100%" alt="GitHub Engineering Metrics & Languages" />
   <br/>
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=sunsparks33&bg_color=0b1120&color=38bdf8&line=818cf8&point=34d399&area=true&hide_border=true" alt="Contribution Graph" width="100%" />
 </div>
