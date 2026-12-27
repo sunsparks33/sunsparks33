@@ -43,24 +43,24 @@
 
 <div align="center">
   <a href="https://github.com/sunsparks33/travelo-tech">
-    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-travelo-tech.svg" width="49%" alt="travelo-tech" />
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-travelo-tech.svg?v=2" width="49%" alt="travelo-tech" />
   </a>
   <a href="https://github.com/sunsparks33/Major-A-6">
-    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-Major-A-6.svg" width="49%" alt="Major-A-6" />
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-Major-A-6.svg?v=2" width="49%" alt="Major-A-6" />
   </a>
   <br/>
   <a href="https://github.com/sunsparks33/bissap-games">
-    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-bissap-games.svg" width="49%" alt="bissap-games" />
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-bissap-games.svg?v=2" width="49%" alt="bissap-games" />
   </a>
   <a href="https://github.com/sunsparks33/Multiple-Window-3D-Scene">
-    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-Multiple-Window-3D-Scene.svg" width="49%" alt="Multiple-Window-3D-Scene" />
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-Multiple-Window-3D-Scene.svg?v=2" width="49%" alt="Multiple-Window-3D-Scene" />
   </a>
   <br/>
   <a href="https://github.com/sunsparks33/Animated-Portfolio">
-    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-Animated-Portfolio.svg" width="49%" alt="Animated-Portfolio" />
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-Animated-Portfolio.svg?v=2" width="49%" alt="Animated-Portfolio" />
   </a>
   <a href="https://github.com/sunsparks33/discord-bot">
-    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-discord-bot.svg" width="49%" alt="discord-bot" />
+    <img src="https://raw.githubusercontent.com/sunsparks33/sunsparks33/output/repo-discord-bot.svg?v=2" width="49%" alt="discord-bot" />
   </a>
 </div>
 
